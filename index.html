@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kertas Batu Gunting</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+    }
+    h1 {
+      color: #ff0000;
+    }
+    .choices {
+      margin: 20px 9;
+    }
+    .choices button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      transition: background-color 0.3s;
+    }
+    .choices button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kertas Batu Gunting</h1>
+  <div class="choices">
+    <button onclick="playGame('kertas')">Kertas</button>
+    <button onclick="playGame('batu')">Batu</button>
+    <button onclick="playGame('gunting')">Gunting</button>
+  </div>
+  <div class="result" id="result"></div>
+
+  <script>
+    function playGame(playerChoice) {
+      const choices = ['kertas', 'batu', 'gunting'];
+      const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+      let result = '';
+      if (playerChoice === computerChoice) {
+        result = 'Seri! Kamu dan komputer memilih ' + playerChoice + '.';
+      } else if (
+        (playerChoice === 'kertas' && computerChoice === 'batu') ||
+        (playerChoice === 'batu' && computerChoice === 'gunting') ||
+        (playerChoice === 'gunting' && computerChoice === 'kertas')
+      ) {
+        result = 'Kamu menang! ' + playerChoice + ' mengalahkan ' + computerChoice + '.';
+      } else {
+        result = 'Kamu kalah! ' + computerChoice + ' mengalahkan ' + playerChoice + '.';
+      }
+
+      document.getElementById('result').textContent = result;
+    }
+  </script>
+</body>
+</html>
